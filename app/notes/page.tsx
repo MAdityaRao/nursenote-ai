@@ -177,19 +177,16 @@ export default function Notes() {
       <Sidebar />
       <main className="main">
 
-        {/* Mobile back button */}
-        {showDetail && (
-          <button
-            className="btn btn-ghost btn-sm mb-3"
-            style={{ display: "flex" }}
-            onClick={() => setSelected(null)}
-          >
-            <ArrowLeft size={14} /> Back to list
-          </button>
-        )}
+        {/* Mobile back button - Only visible on mobile layout when note is open */}
+        <button
+          className={`btn btn-ghost btn-sm mb-4 md:hidden ${showDetail ? "flex" : "hidden"}`}
+          onClick={() => setSelected(null)}
+        >
+          <ArrowLeft size={14} /> Back to list
+        </button>
 
-        {/* List header + filters — hidden on mobile when detail open */}
-        <div style={{ display: showDetail ? "none" : "block" }}>
+        {/* List header + filters — Automatically hidden on mobile when detail pane is active */}
+        <div className={`${showDetail ? "hidden md:block" : "block"}`}>
           <div className="page-header">
             <h2>All Notes</h2>
             <p>
@@ -228,16 +225,11 @@ export default function Notes() {
         </div>
 
         <div className="notes-layout">
-          {/* Note list */}
+          {/* Note list column */}
           <div
-            className="card"
-            style={{ padding: 0, overflow: "hidden" }}
-            id="note-list-col"
+            className={`card overflow-hidden ${showDetail ? "hidden md:block" : "block"}`}
+            style={{ padding: 0 }}
           >
-            <style>{`@media(max-width:899px){#note-list-col{display:${
-              showDetail ? "none" : "block"
-            }}}`}</style>
-
             {loading ? (
               <EmptyState message="Loading notes…" />
             ) : filtered.length === 0 ? (
@@ -291,9 +283,9 @@ export default function Notes() {
             )}
           </div>
 
-          {/* Note detail */}
+          {/* Note detail view card */}
           {selected && (
-            <div className="card detail-scroll">
+            <div className="card detail-scroll block">
               {/* Header */}
               <div
                 style={{
@@ -370,12 +362,11 @@ export default function Notes() {
             </div>
           )}
 
-          {/* Desktop: empty detail state */}
+          {/* Desktop empty state - hidden completely on mobile viewports */}
           {!selected && !loading && filtered.length > 0 && (
             <div
-              className="card"
+              className="card hidden md:flex"
               style={{
-                display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 color: "var(--text-muted)",

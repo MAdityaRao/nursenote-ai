@@ -44,7 +44,7 @@ export default function Sidebar() {
       </div>
       <div className={`overlay ${open?"show":""}`} onClick={()=>setOpen(false)}/>
       <div className={`sidebar ${open?"open":""}`} style={{ display:"flex", flexDirection:"column" }}>
-        <div style={{ display:"flex", justifyContent:"flex-end", padding:"10px 10px 0" }}>
+        <div className="mobile-close" style={{ justifyContent: "flex-end", padding: "10px 10px 0" }}>
           <button className="menu-btn" style={{display:"block"}} onClick={()=>setOpen(false)}><X size={20}/></button>
         </div>
         {inner}
