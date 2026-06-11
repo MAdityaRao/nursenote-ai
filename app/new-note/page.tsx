@@ -172,7 +172,42 @@ export default function NewNote() {
       toast$(r.ok ? "Note saved." : "Save failed.");
     } finally { setSaving(false); }
   }
+  <button className="btn btn-secondary mt-3" style={{width:"100%"}} onClick={save} disabled={saving}>
+  <Save size={14}/>{saving?"Saving…":"Save to Records"}
+</button>
 
+{/* ADD THIS BELOW */}
+{noteType === "DISCHARGE" && (
+  <button
+    className="btn btn-danger mt-2"
+    style={{ width: "100%" }}
+    onClick={discharge}
+    disabled={!selectedPatient}
+  >
+    Discharge Patient
+  </button>
+)}
+  async function discharge() {
+  if (!selectedPatient) return toast$("No patient selected.");
+  if (!confirm(`Discharge ${selectedPatient.name}? This will mark them as discharged.`)) return;
+  try {
+    const r = await fetch("/api/patients", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ patientId: selectedPatient.id, isdischarged: true }),
+    });
+    if (r.ok) {
+      toast$("Patient discharged successfully.");
+      setSelectedPatient(null);
+      setPatients(prev => prev.filter(p => p.id !== selectedPatient.id));
+      setGenerated("");
+    } else {
+      toast$("Discharge failed.");
+    }
+  } catch {
+    toast$("Discharge failed.");
+  }
+}
   const finalNote = editMode ? editText : generated;
 
   return (

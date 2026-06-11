@@ -2,6 +2,7 @@ import Sidebar from "@/components/Sidebar";
 import Link from "next/link";
 import { getDb } from "@/lib/db";
 import { PlusCircle, FileText, Mic, UserPlus } from "lucide-react";
+export const revalidate = 0;
 async function getStats() {
   try {
     const sql = getDb();
@@ -194,7 +195,7 @@ export default async function Dashboard() {
                       </td>
 
                       <td style={{ padding: "8px" }}>
-                        {note.voice_input ? "🎤" : "⌨️"}
+                        {note.voice_input ? "voice" : "text"}
                       </td>
 
                       <td style={{ padding: "8px" }}>{note.status}</td>
