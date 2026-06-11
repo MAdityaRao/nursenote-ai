@@ -15,7 +15,6 @@ export async function GET(req: NextRequest) {
       WHERE nurse_id = ${nurseId} AND is_discharged = false
       ORDER BY name ASC
     `;
-
     return NextResponse.json({ patients });
   } catch (err) {
     return NextResponse.json({ error: String(err) }, { status: 500 });
